@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸せエネルギータイプ＆サポートCollar診断</title>
+    <style>
+        :root {
+            --primary-color: #ffb7c5;
+            --text-color: #4a4a4a;
+            --bg-color: #fff9fa;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 1.3rem;
+            text-align: center;
+            color: #d87a80;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 25px;
+        }
+        .step {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #ffe4e8;
+            border-radius: 12px;
+            background-color: #fffdec;
+        }
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #c96167;
+            font-size: 1rem;
+            border-bottom: 1px dashed #ffd0d6;
+            padding-bottom: 5px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .q-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #4a4a4a;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .radio-label {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+        }
+        .radio-label:hover {
+            background-color: #fff0f2;
+            border-color: #ffb7c5;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .btn {
+            width: 100%;
+            background-color: #e8888e;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            background-color: #d6767c;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff0f2;
+            border: 2px dashed #e8888e;
+            display: none;
+        }
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            color: #d87a80;
+            margin-bottom: 15px;
+        }
+        .result-item {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #c96167;
+            font-size: 1.1rem;
+        }
+        .footer-msg {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔮 幸せエネルギータイプ＆サポートCollar診断</h1>
+    <div class="subtitle">〜色・数字・心理学が教える、あなたの輝き処方箋〜</div>
+    
+    <form id="diagnosticForm">
+        
+        <div class="step">
+            <div class="step-title">🗓 生年月日を入力してください</div>
+            <label for="birthday">あなたのお誕生日から、生まれ持った「ラッキーナンバー」と「あなたの基本の色」を導き出します♪</label>
+            <input type="date" id="birthday" required>
+        </div>
+
+        <div style="text-align: center; font-weight: bold; color: #e8888e; margin: 20px 0;">
+            ▼ あなたの心のクセが30秒でわかる8つの質問 ▼
+        </div>
+
+        <div class="step">
+            <div class="q-title">① 人から相談されたときのあなたは？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q1" value="A" required> 相手の気持ちに優しく寄り添う</label>
+                <label class="radio-label"><input type="radio" name="q1" value="B"> 一緒に安心できる方法を考える</label>
+                <label class="radio-label"><input type="radio" name="q1" value="C"> 前向きで楽しいアイデアを出す</label>
+                <label class="radio-label"><input type="radio" name="q1" value="D"> 筋道をキッチリ立ててアドバイスする</label>
+                <label class="radio-label"><input type="radio" name="q1" value="E"> 頼れる背中を見せて相手を守る</label>
+                <label class="radio-label"><input type="radio" name="q1" value="F"> 争いを避けてその場を穏やかに和ませる</label>
+                <label class="radio-label"><input type="radio" name="q1" value="G"> 一歩引いて冷静に状況を分析する</label>
+                <label class="radio-label"><input type="radio" name="q1" value="H"> ゴール解決のための具体的なステップを示す</label>
+                <label class="radio-label"><input type="radio" name="q1" value="I"> 相手の深い心の痛みに深く共感する</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">② 休日や自由な時間はどう過ごすのが好き？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q2" value="A" required> 大好きな誰かのために時間を使う</label>
+                <label class="radio-label"><input type="radio" name="q2" value="B"> 信頼できる仲間や家族とまったり過ごす</label>
+                <label class="radio-label"><input type="radio" name="q2" value="C"> 新しい体験やワクワクする計画に飛び回る</label>
+                <label class="radio-label"><input type="radio" name="q2" value="D"> 部屋の整理や丁寧な暮らしを心がける</label>
+                <label class="radio-label"><input type="radio" name="q2" value="E"> 自分のやりたいことに全力投球する</label>
+                <label class="radio-label"><input type="radio" name="q2" value="F"> 何もしない贅沢を味わい、のんびり過ごす</label>
+                <label class="radio-label"><input type="radio" name="q2" value="G"> 一人の空間で本を読んだり調べ物をする</label>
+                <label class="radio-label"><input type="radio" name="q2" value="H"> スキルアップや自分磨きなど成果になることをする</label>
+                <label class="radio-label"><input type="radio" name="q2" value="I"> 美しいものに触れて自分の感性をじっくり磨く</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">③ あなたが周囲からよく褒められるところは？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q3" value="A" required> 気遣いができる「優しさと思いやり」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="B"> あなたがいると安心する「誠実さと信頼感」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="C"> 一緒にいると元気が出る「明るさとユーモア」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="D"> いつもキッチリ正確な「几帳面さと丁寧さ」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="E"> いざという時に頼りになる「決断力と力強さ」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="F"> 一緒にいるだけでホッとする「穏やかさと包容力」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="G"> よく知っていて冷静だねと言われる「知性」</label>
+                <label class="radio-label"><input type="radio" name="q3" value="H"> いつも見事で行動的な「仕事がデキる！」ところ</label>
+                <label class="radio-label"><input type="radio" name="q3" value="I"> 独自のセンスや世界観がある「豊かな感性と個性」</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">④ ピンチやトラブルが起きたとき、どう反応する？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q4" value="A" required> 周りの人の繋がりや優しさを求めたくなる</label>
+                <label class="radio-label"><input type="radio" name="q4" value="B"> 慎重にリスクや最悪の事態を考えて身構える</label>
+                <label class="radio-label"><input type="radio" name="q4" value="C"> すぐに気持ちを切り替えて楽しい側面を探す</label>
+                <label class="radio-label"><input type="radio" name="q4" value="D"> 「こうあるべき」に従い、完璧に対処しようとする</label>
+                <label class="radio-label"><input type="radio" name="q4" value="E"> 自分が腹をくくり、主導権を握って一気に解決する</label>
+                <label class="radio-label"><input type="radio" name="q4" value="F"> 焦っても仕方がないので、一旦現実から距離を置く</label>
+                <label class="radio-label"><input type="radio" name="q4" value="G"> パニックにならず、まずは情報を集めて分析する</label>
+                <label class="radio-label"><input type="radio" name="q4" value="H"> どう動けば最短でリカバリーできるかだけを考える</label>
+                <label class="radio-label"><input type="radio" name="q4" value="I"> その時に湧き上がった自分の感情を深く見つめ直す</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">⑤ あなたにとって理想の人生を表す言葉は？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q5" value="A" required> 大切な人と愛し、互いに支え合う人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="B"> 信頼できる仲間に囲まれた安全で安心な人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="C"> 制限されることなく、可能性に満ちた自由な人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="D"> 常に正しく、自分を律していく誠実な人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="E"> 誰にもコントロールされない力強い人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="F"> 争いや対立がなく、穏やかに調和して暮らす人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="G"> 世の中の仕組みを深く理解し、賢く生きる人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="H"> 目標を次々と達成し、認められる成功の人生</label>
+                <label class="radio-label"><input type="radio" name="q5" value="I"> 誰の真似でもない、自分だけのロマン溢れる人生</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">⑥ 自由に使えるお金がたくさんあったら何に使う？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q6" value="A" required> 家族や大切な人へのプレゼント（誰かの笑顔のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="B"> 将来への備えやコミュニティの維持（安心のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="C"> 旅行や冒険、新しい体験（ワクワクのため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="D"> 質の良い道具や自分を磨く学び（規律のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="E"> 新しい事業や自分の力を試すこと（挑戦のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="F"> 居心地の良い住まいや快適な環境（平穏のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="G"> 専門書やデータ、新しい知識の獲得（知恵のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="H"> 自分の価値をさらに高める自己投資（成功のため）</label>
+                <label class="radio-label"><input type="radio" name="q6" value="I"> 芸術品の購入や、感性を刺激する空間（心の豊かさのため）</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">⑦ 初対面の人から言われやすい第一印象は？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q7" value="A" required> 親しみやすくてお世話好きな「優しい人」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="B"> 礼儀正しくて和を乱さない「しっかり者」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="C"> いつも楽しそうでアクティブな「遊びの達人」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="D"> 無駄がなくて約束を守る「職人気質な人」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="E"> 堂々として意見をハッキリ言う「頼れるリーダー」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="F"> トゲトゲ感が一切ない、おっとりした「癒やし系」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="G"> 感情をあまり表に出さない、クールで知的な人</label>
+                <label class="radio-label"><input type="radio" name="q7" value="H"> ハツラツとしていて目標に走っている「デキる人」</label>
+                <label class="radio-label"><input type="radio" name="q7" value="I"> 少しミステリアスで独特の魅力がある「感性豊かな人」</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="q-title">⑧ あなたが今、一番大切にしたいエネルギーは？</div>
+            <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="q8" value="A" required> 【愛】人と温かい爱情を分かち合うこと</label>
+                <label class="radio-label"><input type="radio" name="q8" value="B"> 【信頼】仲間との深い絆、安全な基盤</label>
+                <label class="radio-label"><input type="radio" name="q8" value="C"> 【自由】何にも縛られない、無限の可能性</label>
+                <label class="radio-label"><input type="radio" name="q8" value="D"> 【誠実】常に正しく、自分を高め続けること</label>
+                <label class="radio-label"><input type="radio" name="q8" value="E"> 【パワー】自分の意志を貫き、大切なものを守ること</label>
+                <label class="radio-label"><input type="radio" name="q8" value="F"> 【心の平穏】ストレスのない穏やかな調和</label>
+                <label class="radio-label"><input type="radio" name="q8" value="G"> 【明晰な知恵】物事の本質を見通す深い知識</label>
+                <label class="radio-label"><input type="radio" name="q8" value="H"> 【最高の成果】目標を達成し自分の価値を証明すること</label>
+                <label class="radio-label"><input type="radio" name="q8" value="I"> 【心の豊かさ】自分らしさを表現し、深く感動すること</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="calculateResult()">ここをクリックして診断結果を見る ➔</button>
+    </form>
+
+    <div class="result-box" id="resultArea">
+        <div class="result-title">✨ あなたの診断結果 ✨</div>
+        <div class="result-item">あなたの幸せエネルギータイプ： <span class="highlight" id="resType">-</span></div>
+        <div class="result-item">生まれ持った数秘ナンバー： <span class="highlight" id="resNumber">-</span></div>
+        <div class="result-item">あなたの魂のベースカラー： <span class="highlight" id="resBaseColor">-</span></div>
+        <div id="marcheComment" style="margin-top:20px; font-weight:bold; text-align:center; color:#c96167; line-height: 1.5; font-size: 0.95rem;">
+            📢 この画面をKyonに見せてね！<br>
+            心のトリセツと、あなたを幸せに導く<br>「サポートCollar」を詳しくお伝えします♪
+        </div>
+    </div>
+    
+    <div class="footer-msg">© てのひらからサロン</div>
+</div>
+
+<script>
+    // 指定通りに色合いを修正
+    const colorMap = {
+        1: "ディープマゼンタ", 
+        2: "ブルー", 
+        3:
